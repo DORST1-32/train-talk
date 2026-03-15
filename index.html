@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Train Talk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1단계: 위치 확인 후 채팅방 목록 -->
+  <section class="view view-room-list" id="viewRoomList">
+    <header class="header header-simple">
+      <div class="header-row">
+        <h1 class="title title-brand">Train Talk</h1>
+        <button type="button" class="about-btn" id="aboutBtn" aria-label="앱 소개">앱 소개</button>
+      </div>
+      <span class="status" id="status">위치 확인 중...</span>
+    </header>
+    <div class="room-list-wrap">
+      <p class="room-list-title" id="roomListTitle">주변 채팅방</p>
+      <ul class="room-list" id="roomList"></ul>
+      <div class="join-form" id="joinForm">
+        <input type="text" class="input nickname-input" id="nicknameInput" placeholder="닉네임 입력" maxlength="20" autocomplete="off">
+        <button type="button" class="send-btn" id="joinBtn">입장</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소개 페이지 -->
+  <section class="view view-about hidden" id="viewAbout">
+    <header class="header header-simple">
+      <h1 class="title title-brand">Train Talk</h1>
+    </header>
+    <div class="about-wrap">
+      <h2 class="about-heading">이 앱은 왜 만들어졌나요?</h2>
+      <p class="about-text">전철이나 버스 안에서는 같은 공간에 많은 사람이 있지만, 서로 모르는 사람끼리는 대화하기 어렵죠. <strong>Train Talk</strong>는 같은 위치에 있는 사람들끼리만 작은 방(최대 5명)으로 묶어서, 부담 없이 익명으로 대화할 수 있게 하려고 만들었습니다.</p>
+      <h2 class="about-heading">어떻게 사용하나요?</h2>
+      <ol class="about-steps">
+        <li><strong>위치 허용</strong> — 처음 접속 시 브라우저에서 위치 사용을 허용해 주세요.</li>
+        <li><strong>채팅방 선택</strong> — 주변 채팅방 목록이 보입니다. 비어 있거나 자리가 있는 방을 골라 누르세요.</li>
+        <li><strong>닉네임 입력 후 입장</strong> — 원하는 닉네임을 입력하고 입장 버튼을 누르면 채팅방에 들어갑니다.</li>
+        <li><strong>채팅</strong> — 같은 방에 있는 사람들과 메시지를 주고받을 수 있습니다. 채팅 화면에서 「닉네임 변경」 버튼으로 닉네임을 바꿀 수도 있어요.</li>
+      </ol>
+      <p class="about-note">한 방에는 최대 5명만 들어갈 수 있어서, 너무 시끄럽지 않게 이야기할 수 있습니다.</p>
+      <button type="button" class="send-btn about-back-btn" id="aboutBackBtn">채팅방 목록으로</button>
+    </div>
+  </section>
+
+  <!-- 2단계: 채팅 화면 -->
+  <section class="view view-chat hidden" id="viewChat">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title title-brand">Train Talk</h1>
+        <span class="status status-ready" id="statusChat">연결됨</span>
+      </div>
+      <div class="header-right">
+        <span class="count" id="userCount"></span>
+        <button type="button" class="nickname-change-btn" id="nicknameChangeBtn" aria-label="닉네임 변경">닉네임 변경</button>
+      </div>
+    </header>
+    <main class="main">
+      <ul class="message-list" id="messageList"></ul>
+    </main>
+    <footer class="footer">
+      <input type="text" class="input" id="messageInput" placeholder="메시지 입력" maxlength="500" autocomplete="off">
+      <button type="button" class="send-btn" id="sendBtn" aria-label="전송">
+        <span class="send-btn-text">전송</span>
+      </button>
+    </footer>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
